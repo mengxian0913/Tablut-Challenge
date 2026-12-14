@@ -1,33 +1,21 @@
 #import "@preview/typslides:1.4.0": *
 
-#title-slide[
-  Introduction
-]
+#slide(title: "The challenge and our player")[
+  - *Goal:* choose a legal move before the referee's timeout (normally 60 seconds).
+  - *White* tries to bring the king to an escape square; *Black* tries to capture it.
 
-#slide(title: "Goal and rules", outlined: true)[
-  - Tablut Challenge: build an automatic player that must move within *60 seconds*.
-  - Board: 9 $times$ 9 squares, asymmetric sides.
-    - *Black* (attackers) tries to capture the king.
-    - *White* (defenders) wins if the king reaches an escape square.
-  - A timeout counts as a loss, so the search must always return a move in time.
-]
-
-#slide(title: "Architecture")[
+  #v(0.7em)
   #cols(columns: (1fr, 1fr, 1fr), gutter: 1em)[
     #framed(title: "Game interface")[
-      Talks to the referee server and runs the move timer.
+      Communicates with the referee and manages the time budget.
     ]
   ][
-    #framed(title: "CookedTree")[
-      Search: Minimax, Alpha-Beta, iterative deepening.
+    #framed(title: "Search")[
+      Minimax, Alpha-Beta pruning and iterative deepening.
     ]
   ][
-    #framed(title: "CookedTablut")[
-      Rules, legal moves, captures and the heuristic.
+    #framed(title: "Rules and evaluation")[
+      Generates legal moves, handles captures and scores positions.
     ]
   ]
-
-  #v(1em)
-  The search only uses the rules engine through a small interface, so the
-  algorithm can be tested against a plain reference implementation.
 ]

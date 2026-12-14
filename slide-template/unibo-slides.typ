@@ -31,12 +31,13 @@
   front-slide(
     title: "Tablut Challenge",
     subtitle: [Alpha-Beta search for an automatic Tablut player],
-    authors: "Team members",
+    authors: [
+      #text(11pt, weight: "bold", fill: unibo-red)[PRESENTED BY] \
+      #text(17pt, weight: "medium")[Meng-Xian, Yang, Luca Vaccarezz]
+    ],
     info: [Alma Mater Studiorum -- Università di Bologna \ #datetime.today().display("[day] [month repr:long] [year]")],
   )
 }
-
-#table-of-contents()
 
 // ---------------------------------------------------------------
 // Sections: each file under slides/ owns one part of the talk.
